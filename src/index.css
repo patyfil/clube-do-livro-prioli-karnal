@@ -473,3 +473,66 @@ h2 {
   background: #e9ecef;
   border-color: #adb5bd;
 }
+/* Revisão completa 2026-12-27: temas, acessibilidade, margens */
+:root { --fundo:#fff; --texto:#212121; --cartao:#fff; --cabecalho:rgba(255,255,255,.92); --menu-texto:#444; }
+html[data-tema="escuro"] { --fundo:#101820; --texto:#e8eef4; --cartao:#1a2634; --cabecalho:rgba(16,24,32,.94); --menu-texto:#d7e1ea; }
+body { background:var(--fundo); color:var(--texto); }
+* { box-sizing:border-box; }
+:focus-visible { outline:3px solid #0162d7; outline-offset:3px; }
+html[data-tema="escuro"] :focus-visible { outline-color:#8ec5ff; }
+.pular-conteudo { position:absolute; left:16px; top:-80px; z-index:2000; background:#0162d7; color:#fff; padding:12px 18px; border-radius:8px; font-weight:700; }
+.pular-conteudo:focus { top:12px; }
+.intro { max-width:900px; margin:0 auto; padding:28px 24px 4px; text-align:center; }
+.intro h1 { font-size:clamp(28px,5vw,42px); line-height:1.15; margin:0 0 12px; color:#0162d7; border:0; padding:0; }
+html[data-tema="escuro"] .intro h1 { color:#8ec5ff; }
+.intro p { margin:0 auto; max-width:680px; line-height:1.6; font-size:16px; }
+.header-container { background:var(--cabecalho); }
+.menu-link { color:var(--menu-texto); min-height:44px; display:inline-flex; align-items:center; }
+.menu-link.active { background:var(--cartao); color:var(--texto); box-shadow:inset 0 0 0 2px var(--hover-color); }
+.tema-botao { min-height:44px; padding:0 16px; border-radius:999px; border:2px solid #0162d7; background:var(--cartao); color:var(--texto); font:inherit; font-weight:700; cursor:pointer; white-space:nowrap; }
+.ano { background-color:var(--ano-fundo); background-image:url(/imagens/fundo.webp); }
+html[data-tema="escuro"] .ano { background-color:color-mix(in srgb, var(--ano-fundo) 18%, #101820); }
+.ano h2 { font-size:32px; font-family:'Prata',serif; border-bottom:4px solid var(--ano-cor); display:inline-block; padding-bottom:8px; margin:0; }
+.livro .rodape { background:var(--cartao); height:auto; min-height:250px; }
+.livro .rodape h3 { color:#0162d7; font-size:18px; line-height:22px; font-weight:600; padding:0 13px; margin:0 0 8px; overflow-wrap:anywhere; }
+html[data-tema="escuro"] .livro .rodape h3 { color:#8ec5ff; }
+.livro-autor { font-size:16px; line-height:20px; color:var(--texto); margin:0; padding:0 16px; overflow-wrap:anywhere; }
+.botao-comprar { min-height:44px; background-color:color-mix(in srgb, var(--hover-color,#0169d6) 45%, #000); }
+.botao-comprar:active { transform:scale(.98); }
+.curator-socials a { width:44px; height:44px; }
+.admin-link { min-height:44px; display:inline-flex; align-items:center; padding:0 16px; }
+.footer-instagram { color:#c7d3e2; margin:10px 0 0; font-size:13px; }
+.admin-btn-close-header { width:44px; height:44px; }
+.admin-btn-close,.admin-btn-submit,.admin-btn-logout,.admin-btn-action,.admin-file-label { min-height:44px; }
+.admin-input { min-height:44px; font-size:16px; }
+@media (max-width:900px){ .header-content{flex-wrap:wrap; justify-content:center} .navigation-menu{order:3; width:100%; overflow-x:auto; padding-bottom:4px} }
+@media (max-width:480px){
+  .intro{padding:22px 18px 0} .ano{padding:24px 10px} .ano h2{font-size:25px}
+  .livro{width:calc(50% - 14px); margin:7px}
+  .livro .rodape{min-height:190px; padding-top:48px}
+  .livro .rodape h3{font-size:14px; line-height:18px; padding:0 8px}
+  .livro-autor{font-size:13px; line-height:17px; padding:0 8px}
+  .botao-comprar{height:44px; font-size:11px; width:calc(100% - 14px)}
+  .admin-inputs-col{min-width:0; width:100%} .admin-image-row{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important} .livro:hover,.livro img:hover{transform:none} }
+
+@media (max-width:768px){
+  .header-content{flex-direction:row; flex-wrap:wrap; justify-content:space-between; padding:12px 16px}
+  .navigation-menu{order:3; width:100%; flex-wrap:wrap; overflow:visible; justify-content:center; margin:0; padding:2px 0}
+  .navigation-menu::before,.navigation-menu::after{display:none}
+  .menu-link{padding:8px 13px; font-size:14px}
+  .tema-botao{padding:0 13px; font-size:14px}
+}
+html[data-tema="escuro"] .header-container { background:rgba(16,24,32,.96); }
+html[data-tema="escuro"] .livro .rodape { background:#1a2634; }
+html[data-tema="escuro"] .menu-link { color:#d7e1ea; background:rgba(255,255,255,.08); }
+html[data-tema="escuro"] .menu-link.active { background:#1a2634; color:#fff; }
+html[data-tema="escuro"] .admin-modal-content { background:#1a2634; color:#e8eef4; }
+html[data-tema="escuro"] .admin-login-desc, html[data-tema="escuro"] .admin-form-group label, html[data-tema="escuro"] .admin-book-title { color:#e8eef4; }
+html[data-tema="escuro"] .admin-book-author { color:#b9c7d6; }
+html[data-tema="escuro"] .admin-book-item { background:#223144; }
+html[data-tema="escuro"] .admin-input { background:#101820; color:#e8eef4; border-color:#43576c; }
+html[data-tema="escuro"] .admin-dashboard-top, html[data-tema="escuro"] .admin-modal-footer { background:#141f2b; color:#d7e1ea; }
+html body .botao-comprar { background-color:color-mix(in srgb, var(--hover-color,#0169d6) 42%, #000); }
+html body .botao-comprar.indisponivel { background-color:#5b6b7a; color:#fff; }

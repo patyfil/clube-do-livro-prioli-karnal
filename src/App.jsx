@@ -490,7 +490,8 @@ function App() {
 
   // Carregar login salvo no localStorage
   useEffect(() => {
-    const saved = localStorage.getItem('git_cms_credentials');
+    localStorage.removeItem('git_cms_credentials');
+    const saved = sessionStorage.getItem('git_cms_credentials');
     if (saved) {
       try {
         const creds = JSON.parse(saved);
@@ -503,6 +504,12 @@ function App() {
       } catch (e) {}
     }
   }, []);
+
+  useEffect(() => {
+    const aoTeclar = (e) => { if (e.key === 'Escape' && showAdmin) closeAdmin(); };
+    window.addEventListener('keydown', aoTeclar);
+    return () => window.removeEventListener('keydown', aoTeclar);
+  });
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -540,21 +547,22 @@ function App() {
     }
     
     // Validar token buscando informações do repositório
-    fetch(`https://api.github.com/repos/${gitUser}/${gitRepo}`, {
+    fetch(`https://api.github.com/repos/${encodeURIComponent(gitUser)}/${encodeURIComponent(gitRepo)}`, {
       headers: {
         'Authorization': `Bearer ${gitToken}`
       }
     })
-    .then(res => {
-      if (res.ok) {
-        localStorage.setItem('git_cms_credentials', JSON.stringify({
+    .then(async res => {
+      const dados = res.ok ? await res.json().catch(() => null) : null;
+      if (res.ok && dados?.permissions?.push) {
+        sessionStorage.setItem('git_cms_credentials', JSON.stringify({
           user: gitUser,
           repo: gitRepo,
           token: gitToken
         }));
         setIsAdminLoggedIn(true);
       } else {
-        setLoginError('Credenciais inválidas ou repositório não encontrado. Verifique seu token e nome do repositório.');
+        setLoginError('Token sem permissão de escrita neste repositório. Use um token fine-grained só deste repositório, com Contents: Read and write.');
       }
     })
     .catch(() => {
@@ -563,6 +571,7 @@ function App() {
   };
 
   const handleLogout = () => {
+    sessionStorage.removeItem('git_cms_credentials');
     localStorage.removeItem('git_cms_credentials');
     setIsAdminLoggedIn(false);
     setGitToken('');
@@ -622,6 +631,11 @@ function App() {
   const handleImageFileChange = (e, bookKey) => {
     const file = e.target.files[0];
     if (!file) return;
+    if (!file.type.startsWith('image/') || file.size > 8 * 1024 * 1024) {
+      alert('Escolha uma imagem de até 8 MB.');
+      e.target.value = '';
+      return;
+    }
 
     // Converter para WebP comprimida (max 300px largura) no próprio navegador
     convertToWebP(file, 300)
@@ -639,6 +653,10 @@ function App() {
   };
 
   const handleSaveBookInfo = (bookTitle, bookAutor, newLink, textImageVal, defaultImagePath) => {
+    if ((newLink && !/^https:\/\//i.test(newLink)) || (textImageVal && !/^https:\/\//i.test(textImageVal))) {
+      alert('Use apenas endereços começando com https://');
+      return;
+    }
     const bookKey = `${bookTitle}-${bookAutor}`;
     setSaveLoading(prev => ({ ...prev, [bookKey]: true }));
     
@@ -648,7 +666,7 @@ function App() {
       // Garantir barra inicial no caminho
       const relativePath = defaultImagePath.startsWith('/') ? defaultImagePath : `/${defaultImagePath}`;
       const imagePath = `public${relativePath}`;
-      const imageApiUrl = `https://api.github.com/repos/${gitUser}/${gitRepo}/contents/${imagePath}`;
+      const imageApiUrl = `https://api.github.com/repos/${encodeURIComponent(gitUser)}/${encodeURIComponent(gitRepo)}/contents/${imagePath.split('/').map(encodeURIComponent).join('/')}`;
       
       // 1. Obter o SHA do arquivo de imagem atual no GitHub para permitir a alteração
       fetch(imageApiUrl, {
@@ -713,7 +731,7 @@ function App() {
     }
     
     const filePath = 'public/links.json';
-    const apiUrl = `https://api.github.com/repos/${gitUser}/${gitRepo}/contents/${filePath}`;
+    const apiUrl = `https://api.github.com/repos/${encodeURIComponent(gitUser)}/${encodeURIComponent(gitRepo)}/contents/${filePath}`;
     
     return fetch(apiUrl, {
       headers: {
@@ -803,8 +821,14 @@ function App() {
 
   return (
     <div>
+      <a className="pular-conteudo" href="#conteudo">Pular para os livros</a>
       <Header edicao={edicao} edicaoAtiva={edicaoAtiva} />
+      <main id="conteudo">
       <Banner />
+      <section className="intro" aria-labelledby="titulo-site">
+        <h1 id="titulo-site">Clube do Livro Prioli e Karnal</h1>
+        <p>Todos os livros das edições de 2020 a 2026. Escolha o ano no menu e toque em Comprar para abrir a loja.</p>
+      </section>
 
       <section className='edicao'>
         {anoAtivo && (
@@ -816,30 +840,30 @@ function App() {
           />
         )}
       </section>
-      
+      </main>
       <Rodape />
 
       {/* MODAL DO PAINEL ADMIN */}
       {showAdmin && (
-        <div className="admin-modal-overlay">
+        <div className="admin-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="admin-titulo">
           <div className="admin-modal-content">
             <div className="admin-modal-header">
-              <h2>Painel de Links de Comissão</h2>
-              <button className="admin-btn-close-header" onClick={closeAdmin}>&times;</button>
+              <h2 id="admin-titulo">Painel de Links de Comissão</h2>
+              <button type="button" className="admin-btn-close-header" onClick={closeAdmin} aria-label="Fechar painel">&times;</button>
             </div>
             
             {!isAdminLoggedIn ? (
               <form onSubmit={handleLogin} className="admin-login-form">
                 <p className="admin-login-desc">
                   Gerencie os links de afiliado exibidos em cada livro de forma direta e gratuita. 
-                  Conecte-se com sua conta GitHub e um token com permissão <strong>repo</strong>.
+                  Conecte-se com um token fine-grained só deste repositório, com permissão <strong>Contents: Read and write</strong>. O token fica só nesta aba e some ao fechar.
                 </p>
                 {loginError && <div className="admin-login-error">{loginError}</div>}
                 
                 <div className="admin-form-group">
-                  <label>Usuário GitHub:</label>
+                  <label htmlFor="admin-usuario">Usuário GitHub:</label>
                   <input 
-                    type="text" 
+                    type="text" id="admin-usuario" autoComplete="username"
                     value={gitUser} 
                     onChange={e => setGitUser(e.target.value)} 
                     className="admin-input"
@@ -849,9 +873,9 @@ function App() {
                 </div>
                 
                 <div className="admin-form-group">
-                  <label>Repositório:</label>
+                  <label htmlFor="admin-repo">Repositório:</label>
                   <input 
-                    type="text" 
+                    type="text" id="admin-repo"
                     value={gitRepo} 
                     onChange={e => setGitRepo(e.target.value)} 
                     className="admin-input"
@@ -861,18 +885,18 @@ function App() {
                 </div>
                 
                 <div className="admin-form-group">
-                  <label>Personal Access Token (PAT):</label>
+                  <label htmlFor="admin-token">Personal Access Token (PAT):</label>
                   <input 
-                    type="password" 
+                    type="password" id="admin-token"
                     value={gitToken} 
                     onChange={e => setGitToken(e.target.value)} 
                     className="admin-input"
-                    placeholder="Cole seu token ghp_..."
+                    placeholder="Cole seu token" autoComplete="off"
                     required
                   />
                   <small className="admin-token-help">
-                    <a href="https://github.com/settings/tokens/new?scopes=repo" target="_blank" rel="noreferrer">
-                      Gerar um Token no GitHub (marcar permissão "repo").
+                    <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">
+                      Gerar token fine-grained no GitHub (só este repositório; Contents: Read and write).
                     </a>
                   </small>
                 </div>
@@ -891,7 +915,7 @@ function App() {
                 <div className="admin-filters">
                   <input 
                     type="text" 
-                    placeholder="Pesquisar por título ou autor..." 
+                    placeholder="Pesquisar por título ou autor..." aria-label="Pesquisar livro no painel" 
                     value={adminSearch}
                     onChange={e => setAdminSearch(e.target.value)}
                     className="admin-input admin-search"
@@ -899,7 +923,7 @@ function App() {
                   <select 
                     value={adminEditionFilter} 
                     onChange={e => setAdminEditionFilter(e.target.value)}
-                    className="admin-input admin-select"
+                    className="admin-input admin-select" aria-label="Filtrar por edição"
                   >
                     <option value="Todas">Todas as Edições</option>
                     {edicao.map(e => (
@@ -919,7 +943,7 @@ function App() {
                       const currentImage = (typeof linkInfo === 'object' && linkInfo?.imagem) ? linkInfo.imagem : '';
                       return (
                         <div key={bookKey} className="admin-book-item">
-                          <img src={currentImage || livro.imagem} alt={livro.titulo} className="admin-book-thumb" />
+                          <img src={currentImage || livro.imagem} alt="" className="admin-book-thumb" width="50" height="75" loading="lazy" />
                           <div className="admin-book-details">
                             <span className="admin-book-title">{livro.titulo}</span>
                             <span className="admin-book-author">{livro.autor} &bull; <small>{livro.ano}</small></span>

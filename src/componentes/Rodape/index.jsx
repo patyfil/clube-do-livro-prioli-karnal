@@ -1,9 +1,6 @@
-import { useState } from 'react'
 import './Rodape.css'
 
 const Rodape = () => {
-  const [exibirEmail, setExibirEmail] = useState(false);
-
   const socialIcons = {
     instagram: (
       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="social-icon">
@@ -40,21 +37,27 @@ const Rodape = () => {
       <div className="footer-grid">
         {/* Coluna 1: Logo e Descrição */}
         <div className="footer-column brand-col">
-          <img src="/imagens/rodape.webp" alt="Logo Clube do Livro" className="footer-logo-img" />
+          <img src="/imagens/rodape.webp" alt="" width="318" height="69" loading="lazy" className="footer-logo-img" />
           <p className="footer-description">
             Uma jornada literária guiada pelo desenvolvimento intelectual, filosofia, história e análise crítica do mundo.
           </p>
+          <div className="curator-socials">
+            <a href="https://www.instagram.com/laboratorio.maker/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @laboratorio.maker">
+              {socialIcons.instagram}
+            </a>
+          </div>
+          <p className="footer-instagram">@laboratorio.maker</p>
         </div>
 
         {/* Coluna 2: Gabriela Prioli */}
         <div className="footer-column">
-          <h4 className="footer-heading">Gabriela Prioli</h4>
+          <h3 className="footer-heading">Gabriela Prioli</h3>
           <p className="curator-description">Advogada, professora, apresentadora e escritora brasileira.</p>
           <div className="curator-socials">
-            <a href="https://www.instagram.com/gabrielaprioli/" target="_blank" rel="noreferrer" title="Instagram - Gabriela Prioli">
+            <a href="https://www.instagram.com/gabrielaprioli/" target="_blank" rel="noopener noreferrer" aria-label="Instagram - Gabriela Prioli">
               {socialIcons.instagram}
             </a>
-            <a href="https://www.tiktok.com/@gabrielaprioli" target="_blank" rel="noreferrer" title="TikTok - Gabriela Prioli">
+            <a href="https://www.tiktok.com/@gabrielaprioli" target="_blank" rel="noopener noreferrer" aria-label="TikTok - Gabriela Prioli">
               {socialIcons.tiktok}
             </a>
           </div>
@@ -62,13 +65,13 @@ const Rodape = () => {
 
         {/* Coluna 3: Leandro Karnal */}
         <div className="footer-column">
-          <h4 className="footer-heading">Leandro Karnal</h4>
+          <h3 className="footer-heading">Leandro Karnal</h3>
           <p className="curator-description">Historiador, palestrante, professor e escritor brasileiro.</p>
           <div className="curator-socials">
-            <a href="https://www.instagram.com/leandro_karnal/" target="_blank" rel="noreferrer" title="Instagram - Leandro Karnal">
+            <a href="https://www.instagram.com/leandro_karnal/" target="_blank" rel="noopener noreferrer" aria-label="Instagram - Leandro Karnal">
               {socialIcons.instagram}
             </a>
-            <a href="https://youtube.com/@prazerkarnal" target="_blank" rel="noreferrer" title="YouTube - Leandro Karnal">
+            <a href="https://youtube.com/@prazerkarnal" target="_blank" rel="noopener noreferrer" aria-label="YouTube - Leandro Karnal">
               {socialIcons.youtube}
             </a>
           </div>
@@ -83,14 +86,7 @@ const Rodape = () => {
           </p>
           <p className="credits-text">
             Desenvolvido por{' '}
-            <span 
-              className="highlight-author developer-name" 
-              onClick={() => setExibirEmail(!exibirEmail)}
-              title="Clique para ver o e-mail"
-              style={{ cursor: 'pointer', textDecoration: 'underline' }}
-            >
-              {exibirEmail ? 'patyfil@gmail.com' : 'patyfil'}
-            </span>.
+            <a className="highlight-author developer-name" href="mailto:patyfil@gmail.com">Patrícia Maria de Souza</a>.
           </p>
           <p className="admin-access">
             <a href="#admin" className="admin-link">Painel Admin</a>

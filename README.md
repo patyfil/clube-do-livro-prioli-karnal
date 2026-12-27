@@ -15,7 +15,7 @@
 
 ## 📌 Sobre o Projeto
 
-O **Organo - Clube do Livro** é uma aplicação React desenvolvida para organizar e categorizar os livros lidos no *Clube do Livro com Prioli e Karnal* divididos por edições de anos (de 2020 a 2026). A plataforma permite cadastrar novos livros vinculando título, autor, imagem de capa e ano de edição correspondente.
+O **Organo - Clube do Livro** é uma aplicação React desenvolvida para organizar e categorizar os livros lidos no *Clube do Livro com Prioli e Karnal* divididos por edições de anos (de 2020 a 2026). O site está no ar em https://gabrielaekarnal.vercel.app/ e o Painel Admin (link no rodapé) permite alterar link de compra e capa pelo próprio site, com token fine-grained do GitHub guardado só na aba.
 
 ### Tópicos abordados no desenvolvimento:
 * **Conceitos de React:** Criação de componentes reutilizáveis e fluxo de dados unidirecional via `props`.
@@ -47,7 +47,7 @@ O **Organo - Clube do Livro** é uma aplicação React desenvolvida para organiz
 
 ## 🛠️ Tecnologias e Bibliotecas
 
-* **[React](https://reactjs.org/):** Biblioteca principal para construção da interface.
+* **[React](https://react.dev/) + [Vite](https://vite.dev/):** Biblioteca principal para construção da interface.
 * **[JavaScript (ES6+)](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript):** Lógica e manipulação de arrays/objetos.
 * **[CSS3](https://developer.mozilla.org/pt-BR/docs/Web/CSS):** Estilização modularizada dos componentes.
 * **[HTML5](https://developer.mozilla.org/pt-BR/docs/Web/HTML):** Estrutura semântica da página.
@@ -56,11 +56,9 @@ O **Organo - Clube do Livro** é uma aplicação React desenvolvida para organiz
 
 ## 🚀 Como Executar o Projeto
 
-Antes de começar, certifique-se de ter o **[Node.js](https://nodejs.org/)** (versão 16 ou superior) e o **npm** instalados na sua máquina.
+Antes de começar, certifique-se de ter o **[Node.js](https://nodejs.org/)** (versão 20 ou superior) e o **npm** instalados na sua máquina.
 
 ### Passo a passo:
-
-## 🚀 Como Executar o Projeto
 
 1. **Clone este repositório:**
    git clone git@github.com:patyfil/clube-do-livro-prioli-karnal.git
@@ -75,7 +73,7 @@ Antes de começar, certifique-se de ter o **[Node.js](https://nodejs.org/)** (ve
    npm start
 
 5. **Acesse no navegador:**
-   O projeto abrirá automaticamente no endereço http://localhost:3000.
+   O projeto abrirá automaticamente no endereço http://localhost:5173.
 
 ---
 
