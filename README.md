@@ -1,79 +1,98 @@
-<h1 align="center">
-  <a href="https://cursos.alura.com.br/course/react-desenvolvendo-javascript">React: desenvolvendo com JavaScript - Alura</a>
-</h1>
+<h1 align="center">Clube do Livro — Prioli e Karnal</h1>
 
 <p align="center">
-  <img src="https://github.com/patyfil/clube-do-livro-prioli-karnal/blob/main/public/logo192.png?raw=true" alt="Logo do Projeto" width="100">
+  <img src="./public/logo192.png" alt="Logo do Clube do Livro" width="100">
 </p>
 
 <p align="center">
-  <strong>Clube do Livro — Leandro Karnal & Gabriela Prioli</strong><br>
-  Uma aplicação interativa para organizar e visualizar os livros lidos ao longo das edições do clube.
+  Site que organiza, por edição, os livros do Clube do Livro com Gabriela Prioli e Leandro Karnal.<br>
+  São <strong>66 livros</strong>, das edições de <strong>2020 a 2026</strong>, com capa, autor ou autora e link de compra.
+</p>
+
+<p align="center">
+  <a href="https://gabrielaekarnal.vercel.app/"><strong>Visitar o site</strong></a>
 </p>
 
 ---
 
-## 📌 Sobre o Projeto
+## 📌 Sobre o projeto
 
-O **Organo - Clube do Livro** é uma aplicação React desenvolvida para organizar e categorizar os livros lidos no *Clube do Livro com Prioli e Karnal* divididos por edições de anos (de 2020 a 2026). O site está no ar em https://gabrielaekarnal.vercel.app/ e o Painel Admin (link no rodapé) permite alterar link de compra e capa pelo próprio site, com token fine-grained do GitHub guardado só na aba.
+Este projeto nasceu de um exercício do curso [React: desenvolvendo com JavaScript, da Alura](https://cursos.alura.com.br/course/react-desenvolvendo-javascript), e foi adaptado e ampliado para virar o site real do clube. Hoje ele está publicado na Vercel e pode ser atualizado pela própria página, sem editar o código.
 
-### Tópicos abordados no desenvolvimento:
-* **Conceitos de React:** Criação de componentes reutilizáveis e fluxo de dados unidirecional via `props`.
-* **Gerenciamento de Estado:** Uso do hook `useState` para controle dinâmico dos livros cadastrados.
-* **Manipulação de Listas:** Uso do método `.map()` e `.filter()` para renderização condicional dos times/anos.
-* **Formulários:** Captura de eventos do usuário (`onSubmit`, `onChange`) e validação simples.
+### O que o site faz
 
-<!-- ## 🎨 Figma do Projeto
+- Mostra os livros separados por edição, de 2020 a 2026, com navegação por ano.
+- Exibe capa, título, autoria e botão de compra de cada livro.
+- Tem tema claro e escuro e layout adaptado para celular e computador.
+- Tem **Painel Admin** (link no rodapé) para alterar a capa e o link de compra de um livro pelo próprio site.
+- No painel, o acesso é feito com um token fine-grained do GitHub, restrito a este repositório e com permissão **Contents: Read and write**. O token fica somente na aba aberta e some ao fechá-la.
 
- Design original de referência: [<img src="https://img.shields.io/badge/Figma-Projeto%20Organo-F24E1E?style=flat&logo=figma&logoColor=white" />](https://www.figma.com/file/T6BLI1HfB81eYOiVgpqQz7/Projeto-Intro-ao-React?type=design&node-id=134-128&t=aJDGtJo6JTHMUjn0-0) -->
+## 📸 Capturas de tela
 
----
+### Computador
 
-## 📸 Screenshots
-
-### Desktop
-<p flex>
-  <img src="./public/imagens/projeto react.webp" width="45%" alt="Versão Alura"/>
-  <img src="./public/imagens/desktop.webp" width="45%" alt="Minha Versão"/>
+<p align="center">
+  <img src="./public/imagens/projeto%20react.webp" width="45%" alt="Versão original do exercício da Alura">
+  <img src="./public/imagens/desktop.webp" width="45%" alt="Versão atual do site em tela de computador">
 </p>
 
-### Mobile
-<p flex>
-  <img src="./public/imagens/mobile1.webp" width="45%" alt="Mobile Header e Formulário"/>
-  <img src="./public/imagens/mobile2.webp" width="45%" alt="Mobile Lista e Rodapé"/>
+### Celular
+
+<p align="center">
+  <img src="./public/imagens/mobile1.webp" width="45%" alt="Site em tela de celular: cabeçalho e início da lista">
+  <img src="./public/imagens/mobile2.webp" width="45%" alt="Site em tela de celular: lista de livros e rodapé">
 </p>
 
----
+## 🛠️ Tecnologias
 
-## 🛠️ Tecnologias e Bibliotecas
+- **[React](https://react.dev/)** — construção da interface em componentes.
+- **[Vite](https://vite.dev/)** — servidor de desenvolvimento e geração da versão de produção.
+- **[JavaScript](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript)** — lógica da aplicação.
+- **[CSS](https://developer.mozilla.org/pt-BR/docs/Web/CSS)** — estilos, temas claro e escuro e layout responsivo.
+- **[HTML](https://developer.mozilla.org/pt-BR/docs/Web/HTML)** — estrutura semântica da página.
+- **[Vitest](https://vitest.dev/)** e **Testing Library** — testes automatizados.
 
-* **[React](https://react.dev/) + [Vite](https://vite.dev/):** Biblioteca principal para construção da interface.
-* **[JavaScript (ES6+)](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript):** Lógica e manipulação de arrays/objetos.
-* **[CSS3](https://developer.mozilla.org/pt-BR/docs/Web/CSS):** Estilização modularizada dos componentes.
-* **[HTML5](https://developer.mozilla.org/pt-BR/docs/Web/HTML):** Estrutura semântica da página.
+## 🚀 Como executar
 
----
+Antes de começar, instale o **[Node.js](https://nodejs.org/)** na versão **20.19 ou superior** (ou 22.12 ou superior). O npm já vem junto com ele.
 
-## 🚀 Como Executar o Projeto
+1. Clone este repositório:
 
-Antes de começar, certifique-se de ter o **[Node.js](https://nodejs.org/)** (versão 20 ou superior) e o **npm** instalados na sua máquina.
+   ```bash
+   git clone https://github.com/patyfil/clube-do-livro-prioli-karnal.git
+   ```
 
-### Passo a passo:
+2. Acesse a pasta do projeto:
 
-1. **Clone este repositório:**
-   git clone git@github.com:patyfil/clube-do-livro-prioli-karnal.git
-
-2. **Acesse a pasta do projeto:**
+   ```bash
    cd clube-do-livro-prioli-karnal
+   ```
 
-3. **Instale as dependências:**
+3. Instale as dependências:
+
+   ```bash
    npm install
+   ```
 
-4. **Inicie o servidor de desenvolvimento:**
-   npm start
+4. Inicie o servidor de desenvolvimento:
 
-5. **Acesse no navegador:**
-   O projeto abrirá automaticamente no endereço http://localhost:5173.
+   ```bash
+   npm run dev
+   ```
+
+5. Abra no navegador o endereço mostrado no terminal. Por padrão, é <http://localhost:5173>.
+
+### Outros comandos
+
+```bash
+npm test          # roda os testes automatizados
+npm run build     # gera a versão de produção na pasta dist
+npm run preview   # mostra localmente a versão de produção gerada
+```
+
+## 📚 Livros por edição
+
+Clique no título de um livro para abrir a imagem da capa.
 
 ---
 
@@ -133,7 +152,7 @@ Antes de começar, certifique-se de ter o **[Node.js](https://nodejs.org/)** (ve
 7. [O Estrangeiro](https://github.com/patyfil/clube-do-livro-prioli-karnal/blob/main/public/imagens/4-2023/07.webp?raw=true) — *Albert Camus*
 8. [O olho mais azul](https://github.com/patyfil/clube-do-livro-prioli-karnal/blob/main/public/imagens/4-2023/08.webp?raw=true) — *Toni Morrison*
 9. [Pecar e Perdoar](https://github.com/patyfil/clube-do-livro-prioli-karnal/blob/main/public/imagens/4-2023/09.webp?raw=true) — *Leandro Karnal*
-10. [Ruído](https://github.com/patyfil/clube-do-livro-prioli-karnal/blob/main/public/imagens/4-2023/10.webp?raw=true) — *Daniel Kahneman e demais autores.*
+10. [Ruído](https://github.com/patyfil/clube-do-livro-prioli-karnal/blob/main/public/imagens/4-2023/10.webp?raw=true) — *Daniel Kahneman e demais autores*
 
 ---
 
@@ -166,11 +185,11 @@ Antes de começar, certifique-se de ter o **[Node.js](https://nodejs.org/)** (ve
 
 ### 📅 Edição 2020
 
-1. [História da Riqueza do Homem - Do Feudalismo ao Século XXI](https://github.com/patyfil/clube-do-livro-prioli-karnal/blob/main/public/imagens/1-2020/01.webp?raw=true) — *Leo Huberman*
+1. [História da Riqueza do Homem — Do Feudalismo ao Século XXI](https://github.com/patyfil/clube-do-livro-prioli-karnal/blob/main/public/imagens/1-2020/01.webp?raw=true) — *Leo Huberman*
 2. [Justiça: O que é fazer a coisa certa](https://github.com/patyfil/clube-do-livro-prioli-karnal/blob/main/public/imagens/1-2020/02.webp?raw=true) — *Michael J. Sandel*
-3. [Conservadorismo: Um convite a grande tradição](https://github.com/patyfil/clube-do-livro-prioli-karnal/blob/main/public/imagens/1-2020/03.webp?raw=true) — *Roger Scruton*
+3. [Conservadorismo: Um convite à grande tradição](https://github.com/patyfil/clube-do-livro-prioli-karnal/blob/main/public/imagens/1-2020/03.webp?raw=true) — *Roger Scruton*
 4. [O chamado da tribo: Grandes pensadores para o nosso tempo](https://github.com/patyfil/clube-do-livro-prioli-karnal/blob/main/public/imagens/1-2020/04.webp?raw=true) — *Mario Vargas Llosa*
-5. [Caminhos da esquerda - Elementos para uma reconstrução](https://github.com/patyfil/clube-do-livro-prioli-karnal/blob/main/public/imagens/1-2020/05.webp?raw=true) — *Ruy Fausto*
+5. [Caminhos da esquerda — Elementos para uma reconstrução](https://github.com/patyfil/clube-do-livro-prioli-karnal/blob/main/public/imagens/1-2020/05.webp?raw=true) — *Ruy Fausto*
 6. [Sobre o autoritarismo brasileiro](https://github.com/patyfil/clube-do-livro-prioli-karnal/blob/main/public/imagens/1-2020/06.webp?raw=true) — *Lilia M. Schwarcz*
 7. [O valor das ideias: Debate em tempos turbulentos](https://github.com/patyfil/clube-do-livro-prioli-karnal/blob/main/public/imagens/1-2020/07.webp?raw=true) — *Marcos Lisboa e Samuel Pessôa*
 8. [O povo contra a democracia: Por que nossa liberdade corre perigo e como salvá-la](https://github.com/patyfil/clube-do-livro-prioli-karnal/blob/main/public/imagens/1-2020/08.webp?raw=true) — *Yascha Mounk*
